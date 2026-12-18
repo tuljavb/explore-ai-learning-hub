@@ -20,3 +20,43 @@ button {
     border-radius: 6px;
     cursor: pointer;
 }
+
+/* Arrange navigation and lesson content side by side */
+.learning-layout {
+    display: flex;
+    min-height: 400px;
+    text-align: left;
+}
+
+/* Set the sidebar width and background */
+#curriculum {
+    width: 300px;
+    background: #f4f6f8;
+    padding: 20px;
+    flex-shrink: 0;
+}
+
+/* Add spacing between curriculum weeks */
+#curriculum details {
+    margin-bottom: 12px;
+}
+
+/* Make week headings visibly clickable */
+#curriculum summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Display daily lesson buttons vertically */
+#curriculum button {
+    display: block;
+    width: 100%;
+    margin-top: 5px;
+    text-align: left;
+}
+
+/* Allow the lesson panel to occupy remaining space */
+#lesson-content {
+    flex: 1;
+    padding: 25px;
+}
