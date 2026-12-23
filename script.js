@@ -1,10 +1,22 @@
 
-document.getElementById("start")
-    .addEventListener("click", () => {
-        alert("Welcome to Explore AI!");
-    });
+// ----------------------------------------
+// 1. START LEARNING BUTTON
+// ----------------------------------------
 
-    // Store the names of all 10 curriculum weeks
+// Find the existing Start Learning button
+const startButton = document.getElementById("start");
+
+// Display a welcome message when clicked
+startButton.addEventListener("click", () => {
+    alert("Welcome to Explore AI!");
+});
+
+
+// ----------------------------------------
+// 2. CURRICULUM DATA
+// ----------------------------------------
+
+// Store the names of all 10 curriculum weeks
 const weeks = [
     "AI Fundamentals",
     "How LLMs Work",
@@ -18,36 +30,119 @@ const weeks = [
     "AI Evaluation, Governance and Adoption"
 ];
 
-// Find the navigation and lesson containers
+// Find the HTML containers using their IDs
 const curriculum = document.getElementById("curriculum");
 const lessonContent = document.getElementById("lesson-content");
 
-// Loop through each curriculum week
+
+// ----------------------------------------
+// 3. GENERATE CURRICULUM NAVIGATION
+// ----------------------------------------
+
+// Loop through all curriculum weeks
 weeks.forEach((topic, index) => {
 
-    // Create an expandable section for the week
+    // Create an expandable HTML section
     const week = document.createElement("details");
 
     // Create the clickable week heading
     const heading = document.createElement("summary");
+
+    // Array indexes start at zero, so add 1
     heading.textContent = `Week ${index + 1}: ${topic}`;
+
+    // Insert the heading into the expandable section
     week.appendChild(heading);
 
-    // Create five lesson buttons for each week
+    // Generate five lesson buttons for each week
     for (let day = 1; day <= 5; day++) {
+
+        // Create a new HTML button
         const button = document.createElement("button");
         button.textContent = `Day ${day}`;
 
-        // Display the selected lesson when clicked
+        // Retrieve the selected lesson when clicked
         button.addEventListener("click", () => {
-            lessonContent.textContent =
-                `Week ${index + 1} - Day ${day}`;
+            loadLesson(index + 1, day);
         });
 
-        // Add the lesson button to the week
+        // Insert the button into the week section
         week.appendChild(button);
     }
 
-    // Add the completed week to the navigation
+    // Add the week section to the navigation menu
     curriculum.appendChild(week);
 });
+
+
+// ----------------------------------------
+// 4. RETRIEVE AND DISPLAY LESSON DATA
+// ----------------------------------------
+
+// Async allows the function to wait for data retrieval
+async function loadLesson(week, day) {
+
+    try {
+
+        // Retrieve the JSON file from the website
+        const response = await fetch("./lessons.json");
+
+        // Check whether the file was retrieved successfully
+        if (!response.ok) {
+            throw new Error("Unable to load lessons");
+        }
+
+        // Convert JSON data into a JavaScript array
+        const lessons = await response.json();
+
+        // Find the lesson matching the selected week and day
+        const lesson = lessons.find(
+            item => item.week === week && item.day === day
+        );
+
+        // Clear the previously displayed lesson
+        lessonContent.textContent = "";
+
+        // Display a message if the lesson is not available
+        if (!lesson) {
+            lessonContent.textContent = "Lesson coming soon.";
+            return;
+        }
+
+        // Create and display the lesson heading
+        const title = document.createElement("h2");
+        title.textContent = lesson.title;
+        lessonContent.appendChild(title);
+
+        // Create and display the main lesson content
+        const content = document.createElement("p");
+        content.textContent = lesson.content;
+        lessonContent.appendChild(content);
+
+        // Create a heading for handwritten notes
+        const notesHeading = document.createElement("h3");
+        notesHeading.textContent = "Write this in your notebook";
+        lessonContent.appendChild(notesHeading);
+
+        // Create an unordered list for key takeaways
+        const notesList = document.createElement("ul");
+
+        // Convert each takeaway into a list item
+        lesson.keyTakeaways.forEach(takeaway => {
+            const item = document.createElement("li");
+            item.textContent = takeaway;
+            notesList.appendChild(item);
+        });
+
+        // Display the completed list
+        lessonContent.appendChild(notesList);
+
+    } catch (error) {
+
+        // Display a friendly message if something fails
+        lessonContent.textContent = "Unable to load lesson.";
+
+        // Log technical details in the browser console
+        console.error(error);
+    }
+}

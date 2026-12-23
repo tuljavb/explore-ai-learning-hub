@@ -1,0 +1,13 @@
+
+[
+    {
+        "week": 1,
+        "day": 1,
+        "title": "Introduction to AI",
+        "content": "Lesson content coming soon.",
+        "keyTakeaways": [
+            "AI is the broader field of machine intelligence.",
+            "Machine learning learns patterns from data."
+        ]
+    }
+]
