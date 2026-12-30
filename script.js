@@ -137,6 +137,34 @@ async function loadLesson(week, day) {
         // Display the completed list
         lessonContent.appendChild(notesList);
 
+        // Display a practical example if available
+        if (lesson.example) {
+
+            // Create the example heading
+            const heading = document.createElement("h3");
+            heading.textContent = "Practical Example";
+            lessonContent.appendChild(heading);
+
+            // Display the example text
+            const example = document.createElement("p");
+            example.textContent = lesson.example;
+            lessonContent.appendChild(example);
+        }
+
+        // Display a revision question if available
+        if (lesson.revisionQuestion) {
+
+            // Create the revision section heading
+            const heading = document.createElement("h3");
+            heading.textContent = "Revision Question";
+            lessonContent.appendChild(heading);
+
+            // Display the question
+            const question = document.createElement("p");
+            question.textContent = lesson.revisionQuestion;
+            lessonContent.appendChild(question);
+        }
+
     } catch (error) {
 
         // Display a friendly message if something fails
