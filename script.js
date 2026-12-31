@@ -174,3 +174,84 @@ async function loadLesson(week, day) {
         console.error(error);
     }
 }
+
+// Locate the search box and results container
+const searchInput = document.getElementById("lesson-search");
+const searchResults = document.getElementById("search-results");
+
+// Load lesson data once for searching
+let searchableLessons = [];
+
+async function initializeSearch() {
+    try {
+        const response = await fetch("./lessons.json");
+
+        if (!response.ok) {
+            throw new Error("Unable to load lessons");
+        }
+
+        searchableLessons = await response.json();
+
+        // Enable searching after lessons are loaded
+        searchInput.addEventListener("input", searchLessons);
+
+        // Handle text entered before loading finished
+        searchLessons();
+
+    } catch (error) {
+        searchResults.textContent = "Search unavailable.";
+        console.error(error);
+    }
+}
+
+// Search whenever the user enters text
+function searchLessons() {
+
+    // Normalize text for case-insensitive searching
+    const query = searchInput.value.trim().toLowerCase();
+
+    // Clear previous search results
+    searchResults.textContent = "";
+
+    // Do not display results for an empty query
+    if (!query) return;
+
+    // Find lessons containing the search term
+    const matches = searchableLessons.filter(lesson => {
+
+        const searchableText = [
+            lesson.title,
+            lesson.content,
+            lesson.example,
+            lesson.revisionQuestion,
+            ...(lesson.keyTakeaways || [])
+        ].join(" ").toLowerCase();
+
+        return searchableText.includes(query);
+    });
+
+    // Handle searches without matching lessons
+    if (matches.length === 0) {
+        searchResults.textContent = "No lessons found.";
+        return;
+    }
+
+    // Create a clickable button for each matching lesson
+    matches.forEach(lesson => {
+
+        const button = document.createElement("button");
+
+        button.textContent =
+            `Week ${lesson.week}, Day ${lesson.day}: ${lesson.title}`;
+
+        // Reuse the existing lesson-loading function
+        button.addEventListener("click", () => {
+            loadLesson(lesson.week, lesson.day);
+        });
+
+        searchResults.appendChild(button);
+    });
+}
+
+// Initialize search functionality
+initializeSearch();

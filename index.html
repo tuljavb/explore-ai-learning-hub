@@ -1,12 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Explore AI Learning Hub</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <header>
         <h1>Explore AI — Learning Hub</h1>
@@ -16,22 +17,29 @@
         <p>Learn AI in 10 minutes a day.</p>
         <button id="start">Start learning</button>
 
-<!-- Container holding the sidebar and lesson content -->
-<div class="learning-layout">
+        <!-- Search box for learning content -->
+        <input type="search" id="lesson-search" placeholder="Search AI lessons..." aria-label="Search AI lessons">
 
-    <!-- Left sidebar for curriculum navigation -->
-    <nav id="curriculum"></nav>
+        <!-- Container for matching lessons -->
+        <div id="search-results"></div>
 
-    <!-- Right panel for displaying the selected lesson -->
-    <section id="lesson-content">
-        Select a lesson to begin.
-    </section>
+        <!-- Container holding the sidebar and lesson content -->
+        <div class="learning-layout">
 
-</div>
+            <!-- Left sidebar for curriculum navigation -->
+            <nav id="curriculum"></nav>
+
+            <!-- Right panel for displaying the selected lesson -->
+            <section id="lesson-content">
+                Select a lesson to begin.
+            </section>
+
+        </div>
     </main>
     <script src="script.js"></script>
-    
+
 
 
 </body>
+
 </html>
